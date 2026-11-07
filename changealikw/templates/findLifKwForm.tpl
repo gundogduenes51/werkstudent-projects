@@ -50,7 +50,7 @@ $updateError = $this->getStorageValue('update_error');
                 <strong><?php echo htmlspecialchars($updateResult); ?></strong>
             </div>
         </div>
-        <?php elseif ($total_count > 0 && !empty($lifn) && $this->getStorageValue('action') == 'findLifKw') : ?>
+        <?php elseif (($total_count ?? 0) > 0 && !empty($lifn) && $this->getStorageValue('action') == 'findLifKw') : ?>
         <div style="width: 100%; text-align: center; margin-top: 40px;">
             <div class="alert alert-success" role="alert" style="display: inline-block; font-size: 1.2rem; font-weight: 500;">
                 **<?php echo $total_count; ?>** Stück KW gefunden.
