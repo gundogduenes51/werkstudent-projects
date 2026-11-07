@@ -1,0 +1,7 @@
+flask
+pdfkit
+jinja2
+gunicorn
+python-dotenv
+# nur für DB_BACKEND=mysql nötig:
+mysql-connector-python

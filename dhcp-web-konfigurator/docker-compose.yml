@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: root_demo_pw
+    volumes:
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "8083:80"
+    environment:
+      APP_ENV: demo
+      DB_HOST: db
+      DB_USER: dhcpweb
+      DB_PASS: dhcpweb_demo_pw
+      DHCP_CONFIG_DIR: /var/www/html/config/demo
+      INVENTORY_SEARCH_URL: ""   # optional, z.B. https://glpi.example.org/front/search.php?globalsearch=
+    depends_on:
+      db:
+        condition: service_healthy

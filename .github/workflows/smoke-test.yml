@@ -1,0 +1,41 @@
+name: smoke-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  php-apps:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: changealikw
+            port: 8081
+          - project: akkord-abrechnung
+            port: 8082
+          - project: dhcp-web-konfigurator
+            port: 8083
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP-Syntax prüfen
+        run: for f in ${{ matrix.project }}/*.php; do php -l "$f"; done
+      - name: Docker-Demo starten und Login testen
+        run: scripts/smoke_test.sh ${{ matrix.project }} ${{ matrix.port }}
+
+  provisions-berichte:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: provisions-berichte
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y wkhtmltopdf
+      - run: pip install -r requirements.txt
+      - name: Alle Berichte als PDF erzeugen
+        run: python tests/test_reports.py

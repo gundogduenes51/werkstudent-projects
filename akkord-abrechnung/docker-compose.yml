@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mariadb:10.11
+    # secure-file-priv: INTO OUTFILE / LOAD DATA (Schritt 4) nur in /tmp erlauben
+    # sql-mode: verhält sich wie der ursprüngliche (nicht-strikte) Produktionsserver
+    command: ["--secure-file-priv=/tmp", "--sql-mode=NO_ENGINE_SUBSTITUTION"]
+    environment:
+      MARIADB_ROOT_PASSWORD: root_demo_pw
+    volumes:
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "8082:80"
+    environment:
+      APP_ENV: demo        # demo = SSH/SCP werden simuliert
+      DB_HOST: db
+      DB_USER: app
+      DB_PASS: app_demo_pw
+    depends_on:
+      db:
+        condition: service_healthy

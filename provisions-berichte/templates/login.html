@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Provisions-Berichte für HR</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); width: 350px; }
+        h1 { font-size: 22px; text-align: center; color: #333; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .error-flash { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 6px; margin-bottom: 20px; text-align: center; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>Login Provisions-Berichte für HR</h1>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="error-flash">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        {% if demo_mode %}
+        <div style="background:#e7f1ff;color:#084298;padding:10px;border-radius:6px;margin-bottom:20px;font-size:14px;text-align:center;">
+            Demo-Modus mit fiktiven Daten<br>Login: <b>{{ demo_user }}</b> / <b>{{ demo_password }}</b>
+        </div>
+        {% endif %}
+        <form action="/login" method="post">
+            <div class="form-group">
+                <input type="text" name="username" placeholder="Kürzel" required autofocus>
+            </div>
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Passwort" required>
+            </div>
+            <button type="submit">Anmelden</button>
+        </form>
+        <p style="text-align: center; color: #888; font-size: 12px; margin-top: 30px;">
+            Provisions-Berichte &middot; Portfolio-Demo
+        </p>
+    </div>
+</body>
+</html>

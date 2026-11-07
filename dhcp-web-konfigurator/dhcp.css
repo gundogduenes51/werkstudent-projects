@@ -1,0 +1,83 @@
+#serverRanges .match{
+    color: green;
+}
+
+#serverRanges .no-match{
+    color: darkred;
+}
+.offcanvas {
+    --bs-offcanvas-width: 10%;
+}
+
+
+.navi {
+    position: fixed; /* Stays in place during scroll */
+    top: 120px; /* Aligns to the top of the viewport */
+    left: 0; /* Aligns to the left of the viewport */
+    width: 200px; /* Adjust based on your needs */
+    height: 100%; /* Full height */
+    overflow-y: auto; /* Allows scrolling within the navigation if it exceeds screen height */
+    padding: 20px; /* Spacing inside the navigation */
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); /* Optional: adds a subtle shadow for depth */
+}
+
+
+.content-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+
+.form-group {
+    margin-bottom: 30px;
+    display: inline-block;
+}
+
+.form-control {
+    height: 38px;
+    padding: 6px 12px;
+
+}
+
+.btn-primary {
+    padding: 6px 12px;
+    width: 100%;
+    height: 38px;
+
+}
+
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container-card, .search-box {
+        flex-basis: 90%;
+    }
+
+
+}
+
+/* this part for the radio buttons (server selection) */
+.server-select-list {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    justify-content: center; /* Centers the items horizontally */
+    flex-wrap: wrap; /* Allows items to wrap in case of small screen or many items */
+    gap: 20px; /* Provides space between items */
+}
+
+
+.highlight {
+    border: 2px solid #404040;
+    border-top: 2px solid #404040 !important;;
+}
+
+#searchinserver ul {
+    margin-bottom: 0;
+}

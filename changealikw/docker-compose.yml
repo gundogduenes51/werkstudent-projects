@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: root_demo_pw
+    volumes:
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "8081:80"
+    environment:
+      APP_ENV: demo
+      DB_HOST: db
+      DB_USER: app
+      DB_PASS: app_demo_pw
+      DB_NAME: wws
+      SLACK_WEBHOOK_URL: ""   # optional: eigenen Slack-Webhook eintragen
+    depends_on:
+      db:
+        condition: service_healthy
